@@ -68,17 +68,20 @@ primary identifier fields.
 
 ### Identifiers declared with `field()`
 
-Protean checks a `field(identifier=True)` or `auto(identifier=True)`
-declaration when the class is created, and raises `IncorrectUsageError` when
-it breaks one of these rules:
+Protean checks each identifier declared with `field(identifier=True)` or
+`auto(identifier=True)` when the class is created. It raises
+`IncorrectUsageError` when the declaration breaks one of these rules:
 
 - The annotation is exactly `str`, `int` or `uuid.UUID`. Protean refuses any
   other type, `bool`, a `StrEnum`, a subclass of `str` and a value object
   included.
 - The annotation does not accept `None`. Protean refuses `str | None` and
   `Optional[str]`.
-- The field takes no `default`, and `default=None` counts as one. A default
-  gives every object the same identity.
+- A `field(identifier=True)` takes no `default`, and `default=None` counts as
+  one. A default gives every object the same identity.
+
+`auto()` takes no `default` argument. An `auto()` call that passes one raises
+`TypeError`.
 
 ```python
 --8<-- "guides/domain-definition/identity/008/domain.py:aggregate"
@@ -88,12 +91,13 @@ it breaks one of these rules:
 `email` raises `ValidationError`, and so does `Customer._create_new()`.
 `Order` calls `next_order_id` for each new object that gets no `order_id`.
 
-The field-class forms keep their own behaviour. `String(identifier=True)`,
-`Identifier(identifier=True)` and the added `id` get a generated value when
-the caller gives none. By default the value is a UUID. You can customize the
-type of value with the `identity_type` and `identity_strategy` config
-parameters. More details are in [Configuration](../configuration/index.md)
-section.
+The field-class forms keep their own behaviour. `Identifier(identifier=True)`
+and the added `id` get a generated value when the caller gives none.
+`String(identifier=True)` gets a generated value only from
+`_create_new()`, and a constructor call with no value raises
+`ValidationError`. By default the value is a UUID. You can customize the type
+of value with the `identity_type` and `identity_strategy` config parameters.
+More details are in [Configuration](../configuration/index.md) section.
 
 ## `default`
 

@@ -131,7 +131,7 @@ An element class subclasses its base in the class statement, so mypy sees the
 base's methods and properties, such as `raise_()`, `to_dict()` and `state_`,
 without the plugin. The plugin adds what the base adds at runtime:
 
-- `.id`: the identifier of an aggregate or entity, typed `str`
+- `.id`: the identifier of an aggregate, an entity or a projection, typed `str`
 - a keyword `__init__`
 - `add_<field>()` and `remove_<field>()` for each `HasMany` field
 
