@@ -85,8 +85,10 @@ In [1]: Customer(name="Jane Doe")
 ValidationError: {'email': ['is required']}
 ```
 
-Identifier fields are an exception. They are auto-generated when you don't
-provide one. See [Identity](../../reference/domain-elements/identity.md) for
+The added `id` and an `Auto` or `auto()` identifier are an exception. Protean
+generates their value when you don't provide one. An identifier declared with
+`field(identifier=True)` and no `default_factory` is required like any other
+field. See [Identity](../../reference/domain-elements/identity.md) for
 how identity generation is configured.
 
 A field declared by its annotation is required unless it has a default. A
