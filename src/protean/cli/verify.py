@@ -483,9 +483,9 @@ def _run_tests(path: str, env: str) -> tuple[dict[str, Any], str]:
     # source tree other than the one of ``sys.executable``. Dropping
     # PROTEAN_DEBUG keeps a value exported in the parent shell out of the
     # project's own test run. PROTEAN_ENV is the environment verify chose for all
-    # stages. The Protean pytest plugin only
-    # ``setdefault``s PROTEAN_ENV, so this value wins over its ``--protean-env``
-    # option.
+    # stages. Passing ``--protean-env`` on the command line ensures that value
+    # also beats any ``--protean-env`` in pytest ``addopts`` or
+    # ``PYTEST_ADDOPTS``.
     for var in ("VIRTUAL_ENV", "PROTEAN_DEBUG"):
         child_env.pop(var, None)
     child_env["PROTEAN_ENV"] = env
@@ -501,7 +501,7 @@ def _run_tests(path: str, env: str) -> tuple[dict[str, Any], str]:
     # project with ``addopts = -q`` plus a forced ``-q`` runs at -2, and pytest
     # prints no summary line at that level.
     completed = subprocess.run(
-        [sys.executable, "-m", "pytest", "--verbosity=-1"],
+        [sys.executable, "-m", "pytest", "--verbosity=-1", "--protean-env", env],
         cwd=path,
         capture_output=True,
         text=True,

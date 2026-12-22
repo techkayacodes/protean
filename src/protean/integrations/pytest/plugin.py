@@ -15,7 +15,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--protean-env",
         action="store",
-        default="test",
+        default=None,
         help="Protean environment overlay to activate (maps to PROTEAN_ENV)",
     )
     parser.addoption(
@@ -34,8 +34,11 @@ def pytest_configure(config: pytest.Config) -> None:
     environment overlay when it is built. So ``PROTEAN_ENV`` has to be set before
     any domain module is imported.
     """
-    env: str = config.getoption("--protean-env", default="test") or "test"
-    os.environ.setdefault("PROTEAN_ENV", env)
+    env: str | None = config.getoption("--protean-env", default=None)
+    if env:
+        os.environ["PROTEAN_ENV"] = env
+    else:
+        os.environ.setdefault("PROTEAN_ENV", "test")
 
     if config.getoption("--update-snapshots", default=False):
         import protean.testing as _testing  # noqa: PLC0415

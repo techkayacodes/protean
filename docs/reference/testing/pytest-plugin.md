@@ -12,7 +12,7 @@ To switch environments via `--protean-env`, see
 
 | Option | Default | Effect |
 |---|---|---|
-| `--protean-env=<name>` | `test` | Sets `PROTEAN_ENV` before test collection, unless the shell already set it, so the matching `[<name>]` overlay in `domain.toml` applies when the domain is constructed at import time. |
+| `--protean-env=<name>` | `test` | Sets `PROTEAN_ENV` before test collection, overriding any `PROTEAN_ENV` already set in the shell, so the matching `[<name>]` overlay in `domain.toml` applies when the domain is constructed at import time. When omitted, an existing `PROTEAN_ENV` from the shell is preserved, falling back to `test`. |
 | `--update-snapshots` | off | Causes `assert_snapshot()` calls to regenerate their reference files instead of comparing. |
 
 ## Registered markers

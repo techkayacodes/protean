@@ -9,7 +9,7 @@ from protean.integrations.pytest.plugin import pytest_addoption, pytest_configur
 class TestPluginHooks:
     def test_protean_env_set_by_default(self):
         config = mock.MagicMock()
-        config.getoption.return_value = "test"
+        config.getoption.return_value = None
 
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("PROTEAN_ENV", None)
@@ -50,7 +50,7 @@ class TestPluginHooks:
         def _getoption(name, default=None):
             if name == "--update-snapshots":
                 return True
-            return default or "test"
+            return default
 
         config.getoption.side_effect = _getoption
 
@@ -65,8 +65,16 @@ class TestPluginHooks:
 
     def test_protean_env_respects_existing(self):
         config = mock.MagicMock()
-        config.getoption.return_value = "test"
+        config.getoption.return_value = None
 
         with mock.patch.dict(os.environ, {"PROTEAN_ENV": "staging"}):
             pytest_configure(config)
             assert os.environ["PROTEAN_ENV"] == "staging"
+
+    def test_protean_env_option_overrides_existing(self):
+        config = mock.MagicMock()
+        config.getoption.return_value = "memory"
+
+        with mock.patch.dict(os.environ, {"PROTEAN_ENV": "staging"}):
+            pytest_configure(config)
+            assert os.environ["PROTEAN_ENV"] == "memory"

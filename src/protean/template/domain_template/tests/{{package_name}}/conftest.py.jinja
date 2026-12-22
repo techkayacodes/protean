@@ -42,10 +42,11 @@ def domain_fixture():
     must exist, before the tests start.
 
     The domain loads its config when it is constructed. Protean's pytest plugin
-    defaults ``PROTEAN_ENV`` to ``test`` before collection (without overriding
-    an already-set value), so the domain module reads the right config when it
-    is imported. ``domain.toml`` has no separate ``[test]`` database, so that
-    config points at the same database as development.
+    sets ``PROTEAN_ENV`` before collection — using ``--protean-env`` when
+    passed (overriding any shell value), otherwise keeping an exported
+    ``PROTEAN_ENV`` or defaulting to ``test`` — so the domain module reads the
+    right config when it is imported. ``domain.toml`` has no separate ``[test]``
+    database, so that config points at the same database as development.
     """
     from {{ package_name }}.domain import {{ domain_name }} as domain
 
