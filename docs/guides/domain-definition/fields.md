@@ -85,8 +85,10 @@ In [1]: Customer(name="Jane Doe")
 ValidationError: {'email': ['is required']}
 ```
 
-The added `id` and an `Auto` or `auto()` identifier are an exception. Protean
-generates their value when you don't provide one. An identifier declared with
+The added `id`, an `Auto` or `auto()` identifier, and an
+`Identifier(identifier=True)` field are an exception. Protean generates their
+value when you don't provide one. An `Auto(increment=True)` identifier stays
+`None` until the database assigns its value on save. An identifier declared with
 `field(identifier=True)` and no `default_factory` is required like any other
 field. See [Identity](../../reference/domain-elements/identity.md) for
 how identity generation is configured.
